@@ -1,0 +1,50 @@
+{
+  "name": "ចក្រភព (Chakrapub) - វេបសាយទស្សនារឿងភាគ និងវីដេអូកម្សាន្ត",
+  "short_name": "ចក្រភព",
+  "description": "ចក្រភព (Chakrapub) - វេបសាយ និងកម្មវិធីទស្សនារឿងភាគ វីដេអូកម្សាន្ត ភាពយន្តភាគខ្មែរ ចិន កូរ៉េ និងមាតិកាគុណភាពខ្ពស់ HD/4K",
+  "start_url": "/",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#08070d",
+  "theme_color": "#08070d",
+  "icons": [
+    {
+      "src": "/images/logo-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/logo-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/logo-180x180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

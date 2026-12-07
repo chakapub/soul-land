@@ -1,0 +1,6 @@
+{
+  "name": "ចក្រភព",
+  "description": "ចក្រភព (Chakrapp) - វេទិកាទស្សនាភាពយន្តទំនើប និងការទូទាត់ប្រាក់សម្រាប់សមាជិកភាព",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

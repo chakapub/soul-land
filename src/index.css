@@ -1,0 +1,1158 @@
+@import "tailwindcss";
+
+html, body, #root {
+  min-height: 100vh;
+}
+
+html.dark, html.dark body, html.dark #root {
+  background-color: #000000;
+  color: #f4f4f5;
+}
+
+html.cosmic, html.cosmic body, html.cosmic #root {
+  background-color: #05060f;
+  color: #f4f4f5;
+}
+
+html.light, html.light body, html.light #root {
+  background-color: #f8fafc;
+  color: #09090b;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@theme {
+  --breakpoint-xs: 375px;
+  --font-sans: "Kantumruy Pro", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.45);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.65);
+  }
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.45) transparent;
+  }
+}
+
+/* Optimized Animations for High Frame Rates */
+@keyframes border-running {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes text-rainbow-glow {
+  0%, 100% {
+    color: #06b6d4;
+    text-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+  }
+  50% {
+    color: #a855f7;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+  }
+}
+
+/* Mobile-Lightweight animations & Scroll optimizations to preserve CPU & GPU budget on mobile devices */
+@media screen and (max-width: 768px) {
+  .rainbow-text-glow {
+    animation: none !important;
+    text-shadow: none !important;
+  }
+  .rainbow-running-border, .animate-running-gradient {
+    animation: none !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  .glass-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(18, 18, 28, 0.95) !important;
+  }
+  .glass-panel-light {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+  }
+  .story-title-glow {
+    text-shadow: none !important;
+  }
+}
+
+/* Device Safe Area & High-Performance Touch Base */
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+/* Ensure smooth native momentum scrolling everywhere & device safe area handling */
+html, body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: auto;
+  -webkit-tap-highlight-color: transparent;
+  padding-top: var(--sat);
+  padding-bottom: var(--sab);
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+}
+
+button, a, input, select, textarea, [role="button"], .cursor-pointer {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* GPU-accelerated ultra smooth interaction & zero tap lag */
+.smooth-tap {
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.12s ease;
+  will-change: transform;
+  transform: translateZ(0);
+}
+.smooth-tap:active {
+  transform: scale(0.96) translateZ(0);
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4), inset 0 0 8px rgba(6, 182, 212, 0.2);
+  }
+  25% {
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4), inset 0 0 8px rgba(168, 85, 247, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.4), inset 0 0 8px rgba(236, 72, 153, 0.2);
+  }
+  75% {
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.4), inset 0 0 8px rgba(234, 179, 8, 0.2);
+  }
+}
+
+/* Beautiful running colorful border around elements */
+.rainbow-running-border {
+  position: relative;
+  border: 2px solid transparent;
+  background-image: linear-gradient(#060713, #060713), linear-gradient(90deg, #06b6d4, #a855f7, #ec4899, #eab308, #3b82f6, #06b6d4);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 200% auto;
+  animation: border-running 4s linear infinite, glow-pulse 6s ease-in-out infinite;
+}
+
+/* Dynamic glow text that loops through rainbow colors */
+.rainbow-text-glow {
+  animation: text-rainbow-glow 8s linear infinite;
+}
+
+/* Moving running gradient animation class */
+.animate-running-gradient {
+  animation: border-running 6s linear infinite;
+}
+
+/* Beautiful Running Laser Light & Fire Glow for movie titles */
+@keyframes title-fire-glow {
+  0%, 100% {
+    background-position: 0% 50%;
+    text-shadow: 0 0 8px rgba(6, 182, 212, 0.45), 0 0 16px rgba(6, 182, 212, 0.2);
+  }
+  50% {
+    background-position: 100% 50%;
+    text-shadow: 0 0 12px rgba(236, 72, 153, 0.6), 0 0 24px rgba(168, 85, 247, 0.35);
+  }
+}
+
+.story-title-glow {
+  background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ទប់ស្កាត់ការ Auto-Zoom លើទូរស័ព្ទ (iOS Safari / Mobile Chrome) ពេលចុចបំពេញប្រអប់ Input (លេខទូរសព្ទ/អ៊ីមែល/លេខសម្ងាត់) */
+@media screen and (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+input, select, textarea {
+  touch-action: manipulation;
+}
+
+/* Smooth Hardware Accelerated Scrolling & Anti-Flicker Utilities */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+/* Anti-flicker and hardware acceleration for mobile headers and sticky bars */
+header.sticky {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-perspective: 1000;
+  perspective: 1000;
+  transform: translateZ(0);
+}
+
+/* Zero CPU-Load GPU-Accelerated Keyframe Animations */
+@keyframes heroProgress10s {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes heroProgress5s {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes bounce-smooth-subtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes bounce-smooth-strong {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.05);
+  }
+}
+
+@keyframes wave-hand-smooth {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(14deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes dragon-spin-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dragon-spin-ccw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@-webkit-keyframes dragon-spin-cw {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+
+@-webkit-keyframes dragon-spin-ccw {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(-360deg);
+  }
+}
+
+.animate-dragon-spin-slow {
+  animation: dragon-spin-cw 6s linear infinite;
+  -webkit-animation: dragon-spin-cw 6s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.animate-dragon-spin-reverse {
+  animation: dragon-spin-ccw 4s linear infinite;
+  -webkit-animation: dragon-spin-ccw 4s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.animate-dragon-spin-main {
+  animation: dragon-spin-cw 10s linear infinite;
+  -webkit-animation: dragon-spin-cw 10s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-slow-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+  will-change: transform;
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow-reverse 16s linear infinite;
+  will-change: transform;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-smooth-subtle 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bounce-strong {
+  animation: bounce-smooth-strong 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wave-hand {
+  animation: wave-hand-smooth 2.2s ease-in-out infinite;
+  will-change: transform;
+  transform-origin: bottom right;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: rgba(18, 18, 28, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.smooth-gpu {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+/* Silent DRM & Anti-Screen-Record Styles */
+.secure-media-container {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+video {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Movie/Video Cover Wave Animations */
+@keyframes cover-wave-up {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes cover-wave-down {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+  .animate-cover-wave-up {
+    animation: cover-wave-up 4.5s ease-in-out infinite;
+  }
+
+  .animate-cover-wave-down {
+    animation: cover-wave-down 4.5s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  .animate-cover-wave-up,
+  .animate-cover-wave-down {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+
+/* Global Typography & Legibility Optimizations for a Highly Appealing and Easy-on-the-eyes Experience (ត្រជាក់ភ្នែក) */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
+  line-height: 1.65;
+}
+
+/* Beautiful custom soft-glow focus states for all interactive elements */
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid rgba(6, 182, 212, 0.6);
+  outline-offset: 2px;
+}
+
+/* Soft, comfortable styling for code snippets or badges */
+code, pre {
+  font-family: var(--font-mono);
+}
+
+/* Custom Range Slider Styling for Video Player Progress Bar (Desktop & Mobile) */
+input[type=range] {
+  -webkit-appearance: none; /* Hides the slider so that custom slider can be made */
+  width: 100%; /* Specific width is required for Firefox. */
+  background: transparent; /* Otherwise white in Chrome */
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #ef4444; /* Tailwind red-500 */
+  cursor: pointer;
+  margin-top: -5.5px; /* You need to specify a margin in Chrome, but in Firefox and IE it is automatic */
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 5px;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 4px;
+}
+
+input[type=range]:focus::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+/* Firefox support */
+input[type=range]::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #ef4444;
+  cursor: pointer;
+  border: none;
+}
+
+input[type=range]::-moz-range-track {
+  width: 100%;
+  height: 5px;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 4px;
+}
+
+/* Fullscreen immersion support with zero black-screen issues on Android & mobile */
+:fullscreen, ::backdrop {
+  background-color: #000000 !important;
+}
+
+:-webkit-full-screen {
+  background-color: #000000 !important;
+}
+
+.secure-media-container:fullscreen,
+.secure-media-container:-webkit-full-screen,
+#main-cinema-container:fullscreen,
+#main-cinema-container:-webkit-full-screen {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #000000 !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 0 !important;
+  border: none !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+
+.secure-media-container:fullscreen video,
+.secure-media-container:-webkit-full-screen video,
+#main-cinema-container:fullscreen video,
+#main-cinema-container:-webkit-full-screen video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+  position: relative !important;
+  z-index: 1 !important;
+  transform: none !important;
+  will-change: auto !important;
+  background-color: #000000 !important;
+}
+
+.secure-media-container:fullscreen iframe,
+.secure-media-container:-webkit-full-screen iframe,
+#main-cinema-container:fullscreen iframe,
+#main-cinema-container:-webkit-full-screen iframe {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  border: 0 !important;
+  z-index: 1 !important;
+}
+
+/* Mobile landscape video immersion fixes - Prevent container collapsing & overlay blackouts */
+@media (orientation: landscape) and (max-height: 550px) {
+  .secure-media-container:not(.cinema-fullscreen-active) {
+    max-height: 85vh !important;
+  }
+}
+
+/* Beautiful custom context pulsing glow animations for each genre */
+@keyframes pulse-glow-amber {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(245, 158, 11, 0.25), inset 0 0 4px rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.55), inset 0 0 8px rgba(245, 158, 11, 0.25);
+    border-color: rgba(245, 158, 11, 0.9);
+  }
+}
+@keyframes pulse-glow-emerald {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(16, 185, 129, 0.25), inset 0 0 4px rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.55), inset 0 0 8px rgba(16, 185, 129, 0.25);
+    border-color: rgba(16, 185, 129, 0.9);
+  }
+}
+@keyframes pulse-glow-pink {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(236, 72, 153, 0.25), inset 0 0 4px rgba(236, 72, 153, 0.1);
+    border-color: rgba(236, 72, 153, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(236, 72, 153, 0.55), inset 0 0 8px rgba(236, 72, 153, 0.25);
+    border-color: rgba(236, 72, 153, 0.9);
+  }
+}
+@keyframes pulse-glow-cyan {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(6, 182, 212, 0.25), inset 0 0 4px rgba(6, 182, 212, 0.1);
+    border-color: rgba(6, 182, 212, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(6, 182, 212, 0.55), inset 0 0 8px rgba(6, 182, 212, 0.25);
+    border-color: rgba(6, 182, 212, 0.9);
+  }
+}
+@keyframes pulse-glow-purple {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(168, 85, 247, 0.25), inset 0 0 4px rgba(168, 85, 247, 0.1);
+    border-color: rgba(168, 85, 247, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.55), inset 0 0 8px rgba(168, 85, 247, 0.25);
+    border-color: rgba(168, 85, 247, 0.9);
+  }
+}
+@keyframes pulse-glow-teal {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(20, 184, 166, 0.25), inset 0 0 4px rgba(20, 184, 166, 0.1);
+    border-color: rgba(20, 184, 166, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(20, 184, 166, 0.55), inset 0 0 8px rgba(20, 184, 166, 0.25);
+    border-color: rgba(20, 184, 166, 0.9);
+  }
+}
+
+.animate-pulse-glow-movie {
+  animation: pulse-glow-amber 1.8s ease-in-out infinite;
+}
+.animate-pulse-glow-series {
+  animation: pulse-glow-emerald 1.8s ease-in-out infinite;
+}
+.animate-pulse-glow-anime {
+  animation: pulse-glow-pink 1.8s ease-in-out infinite;
+}
+.animate-pulse-glow-donghua {
+  animation: pulse-glow-cyan 1.8s ease-in-out infinite;
+}
+.animate-pulse-glow-recap {
+  animation: pulse-glow-purple 1.8s ease-in-out infinite;
+}
+.animate-pulse-glow-ai {
+  animation: pulse-glow-teal 1.8s ease-in-out infinite;
+}
+
+/* Rotating Neon Laser Border Effect (ពន្លឺភ្លើងវិលជុំវិញផ្ទាំង) */
+@keyframes spin-clockwise {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* Cinematic story panel styling */
+.story-panel-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+/* Sequential Pop & Expand Animation for Domain Section Cards (លោតរីកម្ដងមួយៗ គ្រប់ផ្នែក បង្ហាញរូបពេញ) */
+@keyframes domain-seq-pop {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+  6%, 18% {
+    transform: translate3d(0, -5px, 0) scale(1.07);
+    filter: brightness(1.22) contrast(1.08);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7), 0 0 22px rgba(255, 255, 255, 0.25);
+    z-index: 20;
+  }
+  26% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes icon-seq-bounce {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  6%, 18% {
+    transform: scale(1.25) rotate(-6deg);
+  }
+  24% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes aura-light-pulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+    filter: blur(8px) brightness(1.1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: blur(14px) brightness(1.4);
+  }
+}
+
+.animate-active-aura {
+  animation: aura-light-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  will-change: transform, opacity, filter;
+}
+
+.animate-domain-seq-pop {
+  animation: domain-seq-pop 6s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+  will-change: transform, filter;
+}
+
+.animate-icon-seq-bounce {
+  animation: icon-seq-bounce 6s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+  will-change: transform;
+}
+
+/* 🐉 Dragon Majestic Perimeter Orbit Flight (នាគរាជហោះព័ទ្ធជុំវិញ 360°) */
+@keyframes dragon-orbit {
+  0% {
+    top: -16px;
+    left: 10%;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+  22% {
+    top: -16px;
+    left: 90%;
+    transform: translate(-50%, -50%) rotate(20deg) scale(1.08);
+  }
+  25% {
+    top: 5%;
+    left: calc(100% + 16px);
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.12);
+  }
+  47% {
+    top: 90%;
+    left: calc(100% + 16px);
+    transform: translate(-50%, -50%) rotate(110deg) scale(1.08);
+  }
+  50% {
+    top: calc(100% + 16px);
+    left: 95%;
+    transform: translate(-50%, -50%) rotate(180deg) scale(1);
+  }
+  72% {
+    top: calc(100% + 16px);
+    left: 10%;
+    transform: translate(-50%, -50%) rotate(200deg) scale(1.08);
+  }
+  75% {
+    top: 90%;
+    left: -16px;
+    transform: translate(-50%, -50%) rotate(270deg) scale(1.12);
+  }
+  97% {
+    top: 10%;
+    left: -16px;
+    transform: translate(-50%, -50%) rotate(290deg) scale(1.08);
+  }
+  100% {
+    top: -16px;
+    left: 10%;
+    transform: translate(-50%, -50%) rotate(360deg) scale(1);
+  }
+}
+
+/* 🦚 Phoenix Imperial Perimeter Orbit Flight (រាជហង្សហោះព័ទ្ធជុំវិញ 360°) */
+@keyframes phoenix-orbit {
+  0% {
+    top: calc(100% + 16px);
+    left: 90%;
+    transform: translate(-50%, -50%) rotate(180deg) scale(1);
+  }
+  22% {
+    top: calc(100% + 16px);
+    left: 10%;
+    transform: translate(-50%, -50%) rotate(200deg) scale(1.08);
+  }
+  25% {
+    top: 90%;
+    left: -16px;
+    transform: translate(-50%, -50%) rotate(270deg) scale(1.12);
+  }
+  47% {
+    top: 10%;
+    left: -16px;
+    transform: translate(-50%, -50%) rotate(290deg) scale(1.08);
+  }
+  50% {
+    top: -16px;
+    left: 10%;
+    transform: translate(-50%, -50%) rotate(360deg) scale(1);
+  }
+  72% {
+    top: -16px;
+    left: 90%;
+    transform: translate(-50%, -50%) rotate(380deg) scale(1.08);
+  }
+  75% {
+    top: 10%;
+    left: calc(100% + 16px);
+    transform: translate(-50%, -50%) rotate(450deg) scale(1.12);
+  }
+  97% {
+    top: 90%;
+    left: calc(100% + 16px);
+    transform: translate(-50%, -50%) rotate(470deg) scale(1.08);
+  }
+  100% {
+    top: calc(100% + 16px);
+    left: 90%;
+    transform: translate(-50%, -50%) rotate(540deg) scale(1);
+  }
+}
+
+/* Dragon body undulation */
+@keyframes dragon-undulate {
+  0%, 100% {
+    transform: scaleY(1) skewX(0deg);
+  }
+  50% {
+    transform: scaleY(1.15) skewX(6deg);
+  }
+}
+
+/* Phoenix wing flap */
+@keyframes phoenix-wing-flap {
+  0%, 100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleY(0.7) rotate(-12deg);
+  }
+}
+
+.animate-dragon-orbit {
+  animation: dragon-orbit 6s linear infinite;
+  will-change: top, left, transform;
+}
+
+.animate-phoenix-orbit {
+  animation: phoenix-orbit 6s linear infinite;
+  will-change: top, left, transform;
+}
+
+.animate-dragon-undulate {
+  animation: dragon-undulate 0.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-phoenix-wing-flap {
+  animation: phoenix-wing-flap 0.6s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+/* =========================================================
+   iOS Destroy Site Mode (Active during Fullscreen on iOS only)
+   Suppresses and tears down all website chrome, headers, footers,
+   modals, and overflow to achieve an unpolluted cinema viewport.
+   ========================================================= */
+html.ios-destroy-site-mode,
+body.ios-destroy-site-mode {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  width: 100vw !important;
+  height: 100% !important;
+  height: 100dvh !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  touch-action: none !important;
+  overscroll-behavior: none !important;
+  -webkit-overflow-scrolling: auto !important;
+}
+
+/* Clean cinema fullscreen overlay without destroying background site DOM */
+body.ios-destroy-site-mode {
+  overflow: hidden !important;
+}
+
+/* Force cinema container to occupy 100% of viewport over everything in fullscreen mode */
+body.ios-destroy-site-mode #main-cinema-container,
+#main-cinema-container.cinema-fullscreen-active,
+#main-cinema-container.ios-destroy-site-cinema {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  width: 100vw !important;
+  height: 100% !important;
+  height: 100dvh !important;
+  max-width: 100% !important;
+  max-width: 100vw !important;
+  max-height: 100% !important;
+  max-height: 100dvh !important;
+  aspect-ratio: auto !important;
+  z-index: 2147483647 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  background-color: #000000 !important;
+}
+
+body.ios-destroy-site-mode #main-cinema-container iframe,
+body.ios-destroy-site-mode #main-cinema-container #main-cinema-iframe,
+#main-cinema-container.cinema-fullscreen-active iframe,
+#main-cinema-container.cinema-fullscreen-active #main-cinema-iframe,
+#main-cinema-container.ios-destroy-site-cinema iframe,
+#main-cinema-container.ios-destroy-site-cinema #main-cinema-iframe {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  border: none !important;
+}
+
+/* Fullscreen Immersion Fixes - Force absolute edge-to-edge coverage and zero safe area padding */
+.cinema-fullscreen-active {
+  padding: 0 !important;
+  margin: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+/* Video sizing rules: always default to object-fit: contain so 100% of the video image is visible without cropping */
+#main-cinema-container video,
+#main-cinema-container #main-cinema-video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  -webkit-object-fit: contain !important;
+}
+
+#main-cinema-container video.is-ios-device,
+#main-cinema-container #main-cinema-video.is-ios-device {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  -webkit-object-fit: contain !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+
+#main-cinema-container video.is-zoom-mode:not(.is-ios-device),
+#main-cinema-container #main-cinema-video.is-zoom-mode:not(.is-ios-device) {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  -webkit-object-fit: cover !important;
+}
+
+/* When not in fullscreen, ensure the container cleanly stays inline without affecting portrait mode */
+#main-cinema-container:not(.cinema-fullscreen-active):not(.ios-destroy-site-cinema):not(:fullscreen):not(:-webkit-full-screen) {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+}
+
+/* 🎬 Video Elements: Display video completely without zooming/cropping inside the 16:9 frame */
+#main-cinema-container iframe,
+#main-cinema-container #main-cinema-iframe,
+#main-cinema-container video,
+#main-cinema-container #main-cinema-video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  -webkit-object-fit: contain !important;
+}
+
+/* 📱 Responsive 16:9 Cinema Container: 100% full width with guaranteed 16:9 height even in Facebook/iOS WebViews */
+#main-cinema-container:not(.cinema-fullscreen-active):not(.ios-destroy-site-cinema):not(:fullscreen):not(:-webkit-full-screen) {
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  min-height: 200px !important;
+  max-height: unset !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  display: block !important;
+  background-color: #000000 !important;
+}
+
+/* 📱 Mobile Landscape: Clean full width 16:9 layout without horizontal or vertical gaps */
+@media screen and (orientation: landscape) and (max-height: 550px) and (max-width: 950px) {
+  header,
+  .player-breadcrumb-bar {
+    display: none !important;
+  }
+
+  .player-hero-section {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .player-hero-section > div,
+  .player-hero-section > div > div:first-child {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #main-cinema-container:not(.cinema-fullscreen-active):not(.ios-destroy-site-cinema):not(:fullscreen):not(:-webkit-full-screen) {
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    min-height: unset !important;
+    max-height: unset !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+    background-color: #000000 !important;
+  }
+}
+
+/* 📱 Portrait & Large Desktop Screens: Clean 16:9 widescreen layout */
+@media screen and (orientation: portrait), screen and (min-height: 851px) and (min-width: 768px) {
+  #main-cinema-container:not(.cinema-fullscreen-active):not(.ios-destroy-site-cinema):not(:fullscreen):not(:-webkit-full-screen) {
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    background-color: #000000 !important;
+  }
+}
+
+/* Ensure native fullscreen on Android always takes priority over media-query aspect-ratio rules */
+#main-cinema-container:fullscreen,
+#main-cinema-container:-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #000000 !important;
+}
+
+
+
+
+
+
+
+
+

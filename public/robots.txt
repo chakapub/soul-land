@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /myaccount168.html
+Disallow: /admin
+Disallow: /myaccount168
+Disallow: /my-account-168
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Sitemap
+Sitemap: https://www.chakrapub.com/sitemap.xml

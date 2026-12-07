@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="km" class="notranslate" translate="no">
+  <head>
+    <!-- Service Worker unregister script for preview environments -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        var hostname = window.location.hostname;
+        if (hostname.includes('.run.app') || hostname === 'localhost' || hostname === '127.0.0.1') {
+          navigator.serviceWorker.getRegistrations().then(function(registrations) {
+            for (var i = 0; i < registrations.length; i++) {
+              registrations[i].unregister();
+            }
+          }).catch(function() {});
+        }
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    
+    <!-- Preconnect & DNS-Prefetch for Fonts, Static Assets, Edge Image CDN & Streaming Backend -->
+    <link rel="dns-prefetch" href="https://i0.wp.com" />
+    <link rel="dns-prefetch" href="https://i1.wp.com" />
+    <link rel="dns-prefetch" href="https://i2.wp.com" />
+    <link rel="dns-prefetch" href="https://i3.wp.com" />
+    <link rel="dns-prefetch" href="https://stream.chakrapub.com" />
+    <link rel="dns-prefetch" href="https://i.postimg.cc" />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://chakrapub.onrender.com" />
+    <link rel="preconnect" href="https://i0.wp.com" crossorigin />
+    <link rel="preconnect" href="https://i1.wp.com" crossorigin />
+    <link rel="preconnect" href="https://i2.wp.com" crossorigin />
+    <link rel="preconnect" href="https://i3.wp.com" crossorigin />
+    <link rel="preconnect" href="https://stream.chakrapub.com" crossorigin />
+    <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://chakrapub.onrender.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Kantumruy+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Kantumruy+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" />
+    </noscript>
+
+    <!-- Deferred Google Analytics to avoid blocking Mobile Critical Rendering Path -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      function loadAnalytics() {
+        if (window.gtagLoaded) return;
+        window.gtagLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-C3G1P3STDQ';
+        document.head.appendChild(s);
+        gtag('config', 'G-C3G1P3STDQ');
+      }
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadAnalytics, { timeout: 3000 });
+      } else {
+        window.addEventListener('load', function() { setTimeout(loadAnalytics, 2000); });
+      }
+    </script>
+    
+    <!-- ចំណងជើងវិបសាយផ្លូវការលើ Google Search / Chrome / Safari -->
+    <title>ចក្រភព (Chakrapub) - វេបសាយទស្សនារឿងភាគ និងវីដេអូកម្សាន្ត | Chakrapub Movie & Drama</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="ចក្រភព (chakrapub) - វេបសាយ និងកម្មវិធីទស្សនារឿងភាគ វីដេអូកម្សាន្ត ភាពយន្តភាគខ្មែរ ចិន កូរ៉េ និងមាតិកាគុណភាពខ្ពស់ HD/4K ជាមួយប្រព័ន្ធដំណើរការលឿនរហ័ស។" />
+    <meta name="keywords" content="ចក្រភព, chakrapub, រឿងភាគ, ទស្សនារឿង, រឿងភាគខ្មែរ, រឿងភាគចិន, រឿងភាគកូរ៉េ, វីដេអូកម្សាន្ត, ភាពយន្ត, www.chakrapub.com, chakrapub.com, Chakrapub Studio" />
+    <meta name="author" content="ចក្រភព (Chakrapub)" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://www.chakrapub.com/" />
+
+    <!-- Open Graph Meta Tags (សម្រាប់ Google, Facebook, Telegram, Chrome) -->
+    <meta property="og:site_name" content="ចក្រភព (Chakrapub)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.chakrapub.com/" />
+    <meta property="og:title" content="ចក្រភព (Chakrapub) - វេបសាយទស្សនារឿងភាគ និងវីដេអូកម្សាន្ត" />
+    <meta property="og:description" content="ចក្រភព (chakrapub) - កម្មវិធី និងវេបសាយទស្សនារឿងភាគ វីដេអូកម្សាន្ត ភាពយន្តភាគ HD/4K" />
+    <meta property="og:image" content="https://www.chakrapub.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ចក្រភព (Chakrapub) Logo" />
+    <meta property="og:locale" content="km_KH" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ចក្រភព (Chakrapub) - វេបសាយទស្សនារឿងភាគ និងវីដេអូកម្សាន្ត" />
+    <meta name="twitter:description" content="ចក្រភព (chakrapub) - វេបសាយទស្សនារឿងភាគ វីដេអូកម្សាន្ត HD/4K" />
+    <meta name="twitter:image" content="https://www.chakrapub.com/og-image.jpg" />
+
+    <!-- Favicon & Mobile Web App Icons (បង្ហាញ Logo លើ Google Search / Safari / Chrome / iOS / Android Home Screen) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/logo-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/images/logo-512x512.png" />
+    <link rel="shortcut icon" href="/favicon.png" />
+    
+    <!-- កំណត់រូប Logo សម្រាប់ iPhone / iPad (Apple Touch Icon) -->
+    <link rel="apple-touch-icon" href="/images/logo-192x192.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/images/logo-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/logo-180x180.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/images/logo-167x167.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon-precomposed.png" />
+    
+    <!-- PWA Manifest & iOS Configurations -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#08070d" />
+    <meta name="msapplication-TileColor" content="#08070d" />
+    <meta name="msapplication-TileImage" content="/images/logo-512x512.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ចក្រភព" />
+    <meta name="application-name" content="ចក្រភព" />
+    <script src="/app.js" defer></script>
+    <style>
+      @keyframes chakraspin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes chakrapulse {
+        0%, 100% { opacity: 0.85; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.04); }
+      }
+      .chakraspin-anim { animation: chakraspin 1.2s linear infinite; }
+      .chakrapulse-anim { animation: chakrapulse 2s ease-in-out infinite; }
+    </style>
+
+    <!-- Schema.org JSON-LD Structured Data (ជួយឱ្យ Google ស្គាល់ឈ្មោះ ចក្រភព និងបង្ហាញ Logo ក្នុងលទ្ធផល Search) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ចក្រភព (Chakrapub)",
+      "alternateName": ["chakrapub", "Chakrapub Movie", "Chakrapub Drama", "Chakrapub Studio", "ចក្រភព", "ចក្រភព វេបសាយទស្សនារឿងភាគ"],
+      "url": "https://www.chakrapub.com/",
+      "description": "ចក្រភព (chakrapub) - វេបសាយ និងកម្មវិធីទស្សនារឿងភាគ វីដេអូកម្សាន្ត ភាពយន្តភាគខ្មែរ ចិន កូរ៉េ និងមាតិកាគុណភាពខ្ពស់ HD/4K",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ចក្រភព (Chakrapub)",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.chakrapub.com/logo.jpg",
+          "width": 512,
+          "height": 512
+        }
+      }
+    }
+    </script>
+
+    <!-- Keyboard Shortcuts Protection for DevTools -->
+    <script>
+      // បិទ Keyboard Shortcuts សម្រាប់បើក Developer Tools
+      document.addEventListener('keydown', function(e) {
+        // បិទ F12
+        if (e.keyCode === 123 || e.key === 'F12') {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+
+        // បិទ Ctrl + Shift + I (Inspect), J (Console), C (Element Inspector)
+        if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67 || e.key === 'I' || e.key === 'J' || e.key === 'C' || e.key === 'i' || e.key === 'j' || e.key === 'c')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+
+        // បិទ Cmd + Option + I / J / C / S (សម្រាប់ Mac)
+        if (e.metaKey && e.altKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67 || e.key === 'I' || e.key === 'J' || e.key === 'C' || e.key === 'i' || e.key === 'j' || e.key === 'c')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+    </script>
+  </head>
+  <body style="background-color: #05060f; color: #ffffff; margin: 0; padding: 0; font-family: 'Kantumruy Pro', system-ui, sans-serif; overflow-x: hidden;">
+    <div id="root">
+      <div id="chakrapub-initial-splash" style="min-height: 100vh; background-color: #05060f; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; font-family: 'Kantumruy Pro', system-ui, sans-serif;">
+        <div style="position: relative; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+          <div style="position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(193, 154, 73, 0.2); border-top-color: #f3e5ab; animation: chakraspin 1.2s linear infinite;"></div>
+          <!-- Inline SVG Imperial Logo to prevent broken image icon on mobile loading -->
+          <svg 
+            viewBox="0 0 500 500" 
+            style="width: 64px; height: 64px; filter: drop-shadow(0 0 16px rgba(193, 154, 73, 0.45)); user-select: none;"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <!-- Rich Metallic Gold Gradients -->
+              <linearGradient id="gold-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8a6f27" />
+                <stop offset="25%" stop-color="#e5c158" />
+                <stop offset="50%" stop-color="#b88e2f" />
+                <stop offset="75%" stop-color="#f3da7a" />
+                <stop offset="100%" stop-color="#7a5c1b" />
+              </linearGradient>
+
+              <linearGradient id="gold-bright" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9d7e35" />
+                <stop offset="30%" stop-color="#fce99a" />
+                <stop offset="70%" stop-color="#e0b84c" />
+                <stop offset="100%" stop-color="#8d6f2c" />
+              </linearGradient>
+
+              <radialGradient id="shield-dark-bg" cx="50%" cy="55%" r="60%">
+                <stop offset="0%" stop-color="#25242d" />
+                <stop offset="70%" stop-color="#141318" />
+                <stop offset="100%" stop-color="#08070a" />
+              </radialGradient>
+
+              <linearGradient id="gold-darker" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d5af4a" />
+                <stop offset="50%" stop-color="#8b6823" />
+                <stop offset="100%" stop-color="#4f380e" />
+              </linearGradient>
+
+              <!-- Text Paths -->
+              <path id="curve-chakra" d="M 125,75 Q 250,30 375,75" fill="none" />
+              <path id="curve-pub" d="M 140,400 Q 250,450 360,400" fill="none" />
+            </defs>
+
+            <!-- 1. OUTER LAUREL WREATH (Laurel branches hugging the sides) -->
+            <g stroke="url(#gold-primary)" stroke-width="1" fill="url(#gold-bright)">
+              <!-- Left Laurel Leaves -->
+              <path d="M 100,180 C 70,220 70,300 105,350" fill="none" stroke-width="4" stroke-linecap="round" />
+              <path d="M 100,180 Q 80,175 75,190 Q 95,195 100,180 Z" />
+              <path d="M 88,210 Q 68,210 65,225 Q 85,225 88,210 Z" />
+              <path d="M 80,245 Q 60,250 58,265 Q 78,260 80,245 Z" />
+              <path d="M 77,280 Q 57,290 55,305 Q 75,298 77,280 Z" />
+              <path d="M 82,315 Q 65,330 63,345 Q 81,332 82,315 Z" />
+              <path d="M 95,345 Q 80,365 80,380 Q 96,360 95,345 Z" />
+
+              <!-- Right Laurel Leaves -->
+              <path d="M 400,180 C 430,220 430,300 395,350" fill="none" stroke-width="4" stroke-linecap="round" />
+              <path d="M 400,180 Q 420,175 425,190 Q 405,195 400,180 Z" />
+              <path d="M 412,210 Q 432,210 435,225 Q 415,225 412,210 Z" />
+              <path d="M 420,245 Q 440,250 442,265 Q 422,260 420,245 Z" />
+              <path d="M 423,280 Q 443,290 445,305 Q 425,298 423,280 Z" />
+              <path d="M 418,315 Q 435,330 437,345 Q 419,332 418,315 Z" />
+              <path d="M 405,345 Q 420,365 420,380 Q 404,360 405,345 Z" />
+            </g>
+
+            <!-- 2. MAJESTIC INNER SHIELD -->
+            <!-- Outer Golden Shield Rim -->
+            <path 
+              d="M 120,100 C 180,95 250,75 250,75 C 250,75 320,95 380,100 C 410,210 400,320 250,420 C 100,320 90,210 120,100 Z" 
+              fill="url(#gold-primary)"
+              stroke="url(#gold-bright)"
+              stroke-width="3"
+            />
+            <!-- Inner Dark Patterned Shield Body -->
+            <path 
+              d="M 128,107 C 185,102 250,84 250,84 C 250,84 315,102 372,107 C 400,205 391,310 250,405 C 109,310 100,205 128,107 Z" 
+              fill="url(#shield-dark-bg)"
+              stroke="url(#gold-darker)"
+              stroke-width="2.5"
+            />
+
+            <!-- Subtle Shield Vignette Grid lines inside the shield -->
+            <g stroke="rgba(212,175,55,0.04)" stroke-width="1">
+              <line x1="150" y1="120" x2="350" y2="350" />
+              <line x1="350" y1="120" x2="150" y2="350" />
+              <line x1="250" y1="90" x2="250" y2="400" />
+              <line x1="120" y1="240" x2="380" y2="240" />
+            </g>
+
+            <!-- 3. DOUBLE-HEADED ROYAL EAGLE -->
+            <g id="double-headed-eagle" fill="url(#gold-bright)" stroke="url(#gold-darker)" stroke-width="0.8">
+              <!-- Center Tail Feathers -->
+              <path d="M 235,300 L 230,355 Q 250,370 270,355 L 265,300 Q 250,310 235,300 Z" />
+              <path d="M 242,305 L 240,360 L 250,375 L 260,360 L 258,305 Z" fill="url(#gold-primary)" />
+              
+              <!-- Left Wing -->
+              <path d="M 230,200 C 210,180 185,150 145,155 C 142,165 140,180 152,195 C 142,200 138,212 150,225 C 138,230 135,245 152,255 C 138,260 137,275 155,285 C 145,290 147,305 165,305 C 185,305 210,270 230,240 Z" />
+              <path d="M 220,205 C 205,190 185,175 160,180 Q 155,200 170,215 Q 160,225 175,238 Q 165,248 180,258 L 220,230 Z" fill="url(#gold-primary)" opacity="0.9" />
+
+              <!-- Right Wing -->
+              <path d="M 270,200 C 290,180 315,150 355,155 C 358,165 360,180 348,195 C 358,200 362,212 350,225 C 362,230 365,245 348,255 C 362,260 363,275 345,285 C 355,290 353,305 335,305 C 315,305 290,270 270,240 Z" />
+              <path d="M 280,205 C 295,190 315,175 340,180 Q 345,200 330,215 Q 340,225 325,238 Q 335,248 320,258 L 280,230 Z" fill="url(#gold-primary)" opacity="0.9" />
+
+              <!-- Eagle Left Neck and Head -->
+              <path d="M 230,200 C 215,190 215,160 222,145 C 214,142 210,148 208,150 L 205,142 C 215,135 228,135 235,145 C 238,150 240,165 242,185 Z" />
+              <path d="M 208,145 L 214,146 L 210,150 Z" fill="#ffffff" stroke="none" />
+              
+              <!-- Eagle Right Neck and Head -->
+              <path d="M 270,200 C 285,190 285,160 278,145 C 286,142 290,148 292,150 L 295,142 C 285,135 272,135 265,145 C 262,150 260,165 258,185 Z" />
+              <path d="M 292,145 L 286,146 L 290,150 Z" fill="#ffffff" stroke="none" />
+
+              <!-- Eagle Chest and Body -->
+              <path d="M 230,185 C 230,165 270,165 270,185 C 275,210 275,280 250,295 C 225,280 225,210 230,185 Z" />
+              <path d="M 240,195 Q 250,202 260,195 Q 250,210 240,215 Q 250,222 260,215 Q 250,235 240,240 Q 250,245 260,240" fill="none" stroke="url(#gold-primary)" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+
+              <!-- Left Claw holding Royal Scepter -->
+              <path d="M 220,265 Q 212,275 205,285 L 210,290 Q 218,280 225,270 Z" />
+              <circle cx="212" cy="278" r="5" fill="url(#gold-primary)" />
+              <line x1="180" y1="320" x2="225" y2="255" stroke="url(#gold-primary)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="225" cy="255" r="4" fill="url(#gold-bright)" />
+              <path d="M 221,251 L 229,259 M 229,251 L 221,259" stroke="url(#gold-primary)" stroke-width="1.5" />
+
+              <!-- Right Claw holding Royal Sovereign's Orb -->
+              <path d="M 280,265 Q 288,275 295,285 L 290,290 Q 282,280 275,270 Z" />
+              <circle cx="295" cy="282" r="9" fill="url(#gold-primary)" />
+              <circle cx="295" cy="282" r="7" fill="url(#gold-bright)" />
+              <line x1="295" y1="270" x2="295" y2="274" stroke="url(#gold-darker)" stroke-width="2" />
+              <line x1="293" y1="272" x2="297" y2="272" stroke="url(#gold-darker)" stroke-width="2" />
+            </g>
+
+            <!-- 4. MEDIEVAL IMPERIAL CROWN -->
+            <g id="imperial-crown" fill="url(#gold-bright)" stroke="url(#gold-darker)" stroke-width="1">
+              <path d="M 220,125 Q 250,132 280,125 L 282,118 Q 250,124 218,118 Z" />
+              <circle cx="230" cy="122" r="1.5" fill="#ef4444" stroke="none" />
+              <circle cx="240" cy="123" r="1.5" fill="#3b82f6" stroke="none" />
+              <circle cx="250" cy="123.5" r="1.5" fill="#ef4444" stroke="none" />
+              <circle cx="260" cy="123" r="1.5" fill="#3b82f6" stroke="none" />
+              <circle cx="270" cy="122" r="1.5" fill="#ef4444" stroke="none" />
+
+              <path d="M 220,118 C 215,100 230,95 235,105 C 240,90 248,85 250,105 C 252,85 260,90 265,105 C 270,95 285,100 280,118 Z" />
+              <path d="M 225,118 C 228,105 240,100 250,102 C 260,100 272,105 275,118 Z" fill="#581c2b" stroke="none" opacity="0.8" />
+              <line x1="250" y1="80" x2="250" y2="92" stroke="url(#gold-primary)" stroke-width="3" />
+              <line x1="245" y1="85" x2="255" y2="85" stroke="url(#gold-primary)" stroke-width="3" />
+              <circle cx="250" cy="80" r="1" fill="#fff" />
+            </g>
+
+            <!-- 5. ELEGANT GOLDEN TOP RIBBON -->
+            <g id="top-ribbon">
+              <path d="M 100,85 L 125,60 L 125,85 Z" fill="url(#gold-darker)" stroke="url(#gold-primary)" stroke-width="1" />
+              <path d="M 400,85 L 375,60 L 375,85 Z" fill="url(#gold-darker)" stroke="url(#gold-primary)" stroke-width="1" />
+              <path 
+                d="M 120,80 Q 250,35 380,80 L 370,105 Q 250,60 130,105 Z" 
+                fill="url(#gold-bright)" 
+                stroke="url(#gold-primary)" 
+                stroke-width="1.5" 
+              />
+              <path d="M 120,80 L 130,105 L 100,85 Z" fill="url(#gold-primary)" />
+              <path d="M 380,80 L 370,105 L 400,85 Z" fill="url(#gold-primary)" />
+
+              <text font-style="normal" font-weight="900" font-size="23" letter-spacing="6" fill="#141318">
+                <textPath href="#curve-chakra" startOffset="50%" text-anchor="middle">
+                  CHAKRA
+                </textPath>
+              </text>
+            </g>
+
+            <!-- 6. ELEGANT GOLDEN BOTTOM RIBBON -->
+            <g id="bottom-ribbon">
+              <path d="M 115,385 L 140,410 L 140,385 Z" fill="url(#gold-darker)" stroke="url(#gold-primary)" stroke-width="1" />
+              <path d="M 385,385 L 360,410 L 360,385 Z" fill="url(#gold-darker)" stroke="url(#gold-primary)" stroke-width="1" />
+              <path 
+                d="M 135,380 Q 250,430 365,380 L 355,412 Q 250,462 145,412 Z" 
+                fill="url(#gold-bright)" 
+                stroke="url(#gold-primary)" 
+                stroke-width="1.5" 
+              />
+              <path d="M 135,380 L 145,412 L 115,385 Z" fill="url(#gold-primary)" />
+              <path d="M 365,380 L 355,412 L 385,385 Z" fill="url(#gold-primary)" />
+
+              <text font-style="normal" font-weight="900" font-size="26" letter-spacing="10" fill="#141318">
+                <textPath href="#curve-pub" startOffset="50%" text-anchor="middle">
+                  PUB
+                </textPath>
+              </text>
+            </g>
+
+            <!-- 7. AUTHENTIC GOLD DUST SPARKLES -->
+            <g fill="#fcd34d" opacity="0.6">
+              <circle cx="95" cy="120" r="1.5" />
+              <circle cx="110" cy="140" r="1" />
+              <circle cx="390" cy="130" r="1.5" />
+              <circle cx="410" cy="150" r="1" />
+              <circle cx="250" cy="50" r="2" />
+              <circle cx="230" cy="55" r="1" />
+              <circle cx="270" cy="55" r="1" />
+              <circle cx="105" cy="300" r="1.5" />
+              <circle cx="395" cy="300" r="1.5" />
+              <circle cx="150" cy="430" r="1.2" />
+              <circle cx="350" cy="430" r="1.2" />
+            </g>
+          </svg>
+        </div>
+        <div style="font-size: 20px; font-weight: 700; color: #f3e5ab; letter-spacing: 1px; text-shadow: 0 0 12px rgba(193, 154, 73, 0.5); margin-bottom: 8px;">
+          ចក្រភព (Chakrapub)
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Auto recovery script: If React fails to mount within 12s due to stale Service Worker or cache
+      setTimeout(function() {
+        var splashEl = document.getElementById('chakrapub-initial-splash');
+        if (splashEl) {
+          console.warn('[Chakrapub Recovery] React root still unmounted after 12s, clearing caches...');
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(regs) {
+              for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
+            });
+          }
+          if ('caches' in window) {
+            caches.keys().then(function(names) {
+              for (var name of names) { caches.delete(name); }
+            });
+          }
+          if (!sessionStorage.getItem('chakrapub_auto_recovered')) {
+            sessionStorage.setItem('chakrapub_auto_recovered', 'true');
+            window.location.reload();
+          }
+        }
+      }, 12000);
+    </script>
+  </body>
+</html>
+

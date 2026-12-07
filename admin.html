@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="km">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <!-- ចំណងជើងវិបសាយដែលលោតលើ Google -->
+    <title>my account 168 - ផ្ទាំងគ្រប់គ្រង Admin</title>
+    
+    <!-- ការពណ៌នាខ្លីៗពីវិបសាយ -->
+    <meta name="description" content="ផ្ទាំងគ្រប់គ្រងប្រព័ន្ធ និងទិន្នន័យ my account 168" />
+    
+    <!-- អនុញ្ញាតឱ្យ Google Bot ស្រង់ទិន្នន័យ -->
+    <meta name="robots" content="index, follow" />
+    <!-- ទប់ស្កាត់ការចុច Right-Click, Keyboard Shortcuts និងការបើក DevTools -->
+    <script>
+      // 1. បិទ Right-Click (ចុចស្តាំលើ Mouse) គ្រប់កន្លែង
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        return false;
+      }, false);
+
+      // 2. បិទ Keyboard Shortcuts ទាំងអស់ដែលប្រើសម្រាប់បើក Developer Tools
+      document.addEventListener('keydown', function(e) {
+        // បិទ F12
+        if (e.keyCode === 123 || e.key === 'F12') {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+
+        // បិទ Ctrl + Shift + I (Inspect), J (Console), C (Element Inspector)
+        if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67 || e.key === 'I' || e.key === 'J' || e.key === 'C' || e.key === 'i' || e.key === 'j' || e.key === 'c')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+
+        // បិទ Cmd + Option + I / J / C (សម្រាប់ Mac)
+        if (e.metaKey && e.altKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67 || e.key === 'I' || e.key === 'J' || e.key === 'C' || e.key === 'i' || e.key === 'j' || e.key === 'c')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+
+        // បិទ Ctrl + U (View Source) & Cmd + U
+        if ((e.ctrlKey || e.metaKey) && (e.keyCode === 85 || e.key === 'u' || e.key === 'U')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+
+        // បិទ Ctrl + S (Save Page) & Cmd + S
+        if ((e.ctrlKey || e.metaKey) && (e.keyCode === 83 || e.key === 's' || e.key === 'S')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+
+        // បិទ Ctrl + P (Print Page)
+        if ((e.ctrlKey || e.metaKey) && (e.keyCode === 80 || e.key === 'p' || e.key === 'P')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      // 3. បិទ DragStart
+      document.addEventListener('dragstart', function(e) { e.preventDefault(); }, false);
+    </script>
+  </head>
+  <body class="bg-zinc-950 text-zinc-100">
+    <div id="root"></div>
+    <script type="module" src="/src/admin.tsx"></script>
+  </body>
+</html>
